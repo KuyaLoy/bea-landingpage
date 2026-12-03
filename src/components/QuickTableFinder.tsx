@@ -46,7 +46,7 @@ export function QuickTableFinder({ onFindTable }: QuickTableFinderProps) {
               id="finder-venue"
               value={venueId}
               onChange={(e) => setVenueId(e.target.value)}
-              className="h-11 px-3.5 text-[14px] rounded-[var(--radius-sm)] border w-full"
+              className="h-11 py-0 px-3.5 leading-[42px] text-[14px] rounded-[var(--radius-sm)] border w-full"
               style={{
                 backgroundColor: "var(--color-slate-deep)",
                 borderColor: "var(--color-border-dark)",
@@ -98,7 +98,7 @@ export function QuickTableFinder({ onFindTable }: QuickTableFinderProps) {
               id="finder-guests"
               value={guests}
               onChange={(e) => setGuests(e.target.value)}
-              className="h-11 px-3.5 text-[14px] rounded-[var(--radius-sm)] border w-full"
+              className="h-11 py-0 px-3.5 leading-[42px] text-[14px] rounded-[var(--radius-sm)] border w-full"
               style={{
                 backgroundColor: "var(--color-slate-deep)",
                 borderColor: "var(--color-border-dark)",

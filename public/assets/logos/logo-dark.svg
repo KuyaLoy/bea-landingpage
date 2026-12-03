@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" fill="none" role="img" aria-label="Marsa Al Noor — Dubai Marina">
+  <g stroke="#101820" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 40V22C12 13.7157 18.7157 7 27 7C35.2843 7 42 13.7157 42 22V40"/>
+    <path d="M19 40V23C19 18.5817 22.5817 15 27 15C31.4183 15 35 18.5817 35 23V40" stroke="#C5A572"/>
+    <path d="M8 43.5C14.5 41 20.5 41 27 43.5C33.5 46 39.5 46 46 43.5"/>
+    <path d="M13 48.5C18 47 22.5 47 27 48.5C31.5 50 36 50 41 48.5" opacity="0.6"/>
+  </g>
+  <text x="62" y="29" fill="#101820" font-family="'Cormorant Garamond', Georgia, serif" font-size="22" font-weight="500" letter-spacing="4.5">MARSA AL NOOR</text>
+  <text x="63" y="44" fill="#5A554E" font-family="'Manrope', sans-serif" font-size="9.5" font-weight="500" letter-spacing="4">DUBAI MARINA</text>
+</svg>

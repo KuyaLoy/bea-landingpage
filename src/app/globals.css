@@ -29,6 +29,20 @@
   --color-glass-dark: rgba(11, 13, 16, 0.72);
   --color-border-obsidian: rgba(245, 241, 232, 0.14);
 
+  --v2-navy: #101820;
+  --v2-navy-elevated: #151f29;
+  --v2-ivory: #f5f1e8;
+  --v2-gold: #c5a572;
+  --v2-gold-ink: #101820;
+  --v2-charcoal: #191919;
+  --v2-stone: #a39b8e;
+  --v2-stone-dark: #686157;
+  --v2-soft-white: #faf8f4;
+  --v2-border-dark: rgba(245, 241, 232, 0.14);
+  --v2-border-light: rgba(16, 24, 32, 0.14);
+  --v2-scrim: rgba(16, 24, 32, 0.56);
+  --v2-font-body: var(--font-manrope), system-ui, -apple-system, sans-serif;
+
   --font-display: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 
@@ -174,6 +188,37 @@ a:active {
   transition: opacity 420ms ease;
 }
 
+@keyframes v2HeroZoom {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.v2-hero-zoom,
+.v2-ken-burns {
+  animation: v2HeroZoom 22s ease-in-out infinite;
+}
+
+.v2-root {
+  font-family: var(--v2-font-body);
+  background-color: var(--v2-navy);
+  color: var(--v2-soft-white);
+}
+
+.v2-card-img {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.v2-card:hover .v2-card-img {
+  transform: scale(1.04);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html,
   body {
@@ -187,7 +232,10 @@ a:active {
   .split-word,
   .accordion-panel,
   .accordion-scrim,
-  .marquee-track {
+  .marquee-track,
+  .v2-hero-zoom,
+  .v2-ken-burns,
+  .v2-card-img {
     transition: none !important;
     animation: none !important;
     transform: none !important;
