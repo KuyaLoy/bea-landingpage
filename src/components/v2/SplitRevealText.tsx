@@ -22,6 +22,7 @@ export function SplitRevealText({
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
+    document.documentElement.classList.add("js");
     setHydrated(true);
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
