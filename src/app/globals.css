@@ -1,0 +1,110 @@
+/* Hallmark v2.0.0 | Marsa Al Noor Waterfront Dining Collection | No waivers */
+@import "tailwindcss";
+
+:root {
+  --color-canvas: #fcfaf7;
+  --color-sand: #f7f2ea;
+  --color-sand-deep: #ece3d5;
+  --color-slate: #1f3344;
+  --color-slate-deep: #152431;
+  --color-teal: #7fc4b8;
+  --color-teal-hover: #68b2a5;
+  --color-teal-ink: #0f2924;
+  --color-gold: #b89758;
+  --color-ink: #1a2229;
+  --color-ink-muted: #52606d;
+  --color-border: #e2dad0;
+  --color-border-dark: rgba(255, 255, 255, 0.14);
+  --color-scrim: rgba(15, 26, 36, 0.56);
+  --color-scrim-strong: rgba(15, 26, 36, 0.72);
+  --color-surface-card: #fcfaf7;
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-body: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+
+  --container-max: 1280px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 9999px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  min-width: 0;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
+
+button:active,
+a:active {
+  transform: translateY(1px);
+}
+
+.site-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.transition-surface {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    opacity 200ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+
+  .transition-surface,
+  .venue-card-image {
+    transition: none !important;
+    transform: none !important;
+  }
+}

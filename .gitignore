@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+build/
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+
+# Internal ZCC / handoff / local Apache files (never commit or deploy)
+handoff.md
+ai-handoff-summary.md
+board.md
+AGENTS.md
+tasks/
+eod/
+.htaccess
