@@ -13,6 +13,7 @@ import { SeasonalFeature } from "@/components/SeasonalFeature";
 import { VenueGrid } from "@/components/VenueGrid";
 import { ReservationModal } from "@/components/ReservationModal";
 import { MenuDrawer } from "@/components/MenuDrawer";
+import { PrivateDiningSection } from "@/components/PrivateDiningSection";
 import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
@@ -79,49 +80,7 @@ export default function HomePage() {
           onExploreMenu={(venue) => setDrawerVenue(venue)}
         />
 
-        <section
-          id="private-dining"
-          className="py-16 md:py-20"
-          style={{ backgroundColor: "var(--color-canvas)" }}
-        >
-          <div className="site-container">
-            <div
-              className="p-8 sm:p-12 rounded-[var(--radius-md)] border flex flex-col lg:flex-row lg:items-center justify-between gap-8"
-              style={{
-                backgroundColor: "var(--color-sand)",
-                borderColor: "var(--color-border)",
-              }}
-            >
-              <div className="max-w-xl">
-                <h2
-                  className="text-[32px] sm:text-[38px] font-light leading-[1.15]"
-                  style={{ color: "var(--color-slate)" }}
-                >
-                  Private dining & waterfront buyouts
-                </h2>
-                <p
-                  className="mt-3 text-[15px] leading-relaxed"
-                  style={{ color: "var(--color-ink-muted)" }}
-                >
-                  Host intimate chef&apos;s-counter dinners for 12 guests or full terrace receptions for up to 180 along Dubai Marina.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handleOpenReserve(VENUES[6])}
-                  className="px-6 py-3.5 text-[14px] font-medium rounded-[var(--radius-sm)] transition-surface cursor-pointer"
-                  style={{
-                    backgroundColor: "var(--color-slate)",
-                    color: "var(--color-canvas)",
-                  }}
-                >
-                  Inquire for events
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PrivateDiningSection />
       </main>
       <Footer />
 

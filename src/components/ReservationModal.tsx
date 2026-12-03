@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, X } from "lucide-react";
+import { CheckCircle2, MessageCircle, X } from "lucide-react";
 import { VENUES, Venue } from "@/data/venues";
 
 interface ReservationModalProps {
@@ -11,6 +11,14 @@ interface ReservationModalProps {
   initialGuests?: string;
   onClose: () => void;
 }
+
+const TIME_SLOTS = ["18:30", "19:30", "20:30", "21:30", "22:00"];
+const SEATING_OPTIONS = [
+  "Waterfront Terrace",
+  "Indoor Dining",
+  "Chef's Counter",
+  "Private Cabana",
+];
 
 export function ReservationModal({
   isOpen,
@@ -24,6 +32,7 @@ export function ReservationModal({
   );
   const [date, setDate] = useState<string>(initialDate);
   const [time, setTime] = useState<string>("19:30");
+  const [seating, setSeating] = useState<string>("Waterfront Terrace");
   const [guests, setGuests] = useState<string>(initialGuests);
   const [guestName, setGuestName] = useState<string>("");
   const [guestPhone, setGuestPhone] = useState<string>("");
@@ -105,9 +114,24 @@ export function ReservationModal({
               <strong style={{ color: "var(--color-ink)" }}>
                 {selectedVenue.name}
               </strong>{" "}
-              on {date} at {time} ({guests}). Our concierge will confirm via WhatsApp or SMS shortly.
+              ({seating}) on {date} at {time} for {guests}. Our concierge will confirm via WhatsApp or SMS shortly.
             </p>
             <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+              <a
+                href={`https://wa.me/97145550192?text=${encodeURIComponent(
+                  `Hello Concierge, confirming table request for ${selectedVenue.name} (${seating}) on ${date} at ${time} for ${guests}. Name: ${guestName}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[14px] font-medium rounded-[var(--radius-sm)]"
+                style={{
+                  backgroundColor: "var(--color-teal)",
+                  color: "var(--color-teal-ink)",
+                }}
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                Send via WhatsApp
+              </a>
               <button
                 type="button"
                 onClick={onClose}
@@ -137,7 +161,7 @@ export function ReservationModal({
               Direct booking across all eight Marsa Al Noor destinations.
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-4">
+            <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="modal-venue"
@@ -165,7 +189,7 @@ export function ReservationModal({
                 </select>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="modal-date"
@@ -186,32 +210,6 @@ export function ReservationModal({
                       color: "var(--color-ink)",
                     }}
                   />
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <label
-                    htmlFor="modal-time"
-                    className="text-[13px] font-medium"
-                    style={{ color: "var(--color-ink)" }}
-                  >
-                    Time
-                  </label>
-                  <select
-                    id="modal-time"
-                    value={time}
-                    onChange={(e) => setTime(e.target.value)}
-                    className="h-11 px-3 text-[14px] rounded-[var(--radius-sm)] border"
-                    style={{
-                      borderColor: "var(--color-border)",
-                      backgroundColor: "var(--color-canvas)",
-                      color: "var(--color-ink)",
-                    }}
-                  >
-                    <option value="13:00">13:00</option>
-                    <option value="18:30">18:30</option>
-                    <option value="19:30">19:30</option>
-                    <option value="20:30">20:30</option>
-                    <option value="21:30">21:30</option>
-                  </select>
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label
@@ -237,6 +235,76 @@ export function ReservationModal({
                     <option value="6 Guests">6 Guests</option>
                     <option value="8+ Private Table">8+ Private Table</option>
                   </select>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <span
+                  className="text-[13px] font-medium"
+                  style={{ color: "var(--color-ink)" }}
+                >
+                  Preferred time
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {TIME_SLOTS.map((slot) => {
+                    const active = time === slot;
+                    return (
+                      <button
+                        key={slot}
+                        type="button"
+                        onClick={() => setTime(slot)}
+                        aria-pressed={active}
+                        className="px-3.5 py-1.5 text-[13px] font-medium rounded-[var(--radius-pill)] border transition-surface cursor-pointer"
+                        style={{
+                          backgroundColor: active
+                            ? "var(--color-slate)"
+                            : "var(--color-canvas)",
+                          borderColor: active
+                            ? "var(--color-slate)"
+                            : "var(--color-border)",
+                          color: active
+                            ? "var(--color-canvas)"
+                            : "var(--color-ink)",
+                        }}
+                      >
+                        {slot}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <span
+                  className="text-[13px] font-medium"
+                  style={{ color: "var(--color-ink)" }}
+                >
+                  Seating preference
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {SEATING_OPTIONS.map((opt) => {
+                    const active = seating === opt;
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => setSeating(opt)}
+                        aria-pressed={active}
+                        className="px-3 py-1.5 text-[12px] font-medium rounded-[var(--radius-pill)] border transition-surface cursor-pointer"
+                        style={{
+                          backgroundColor: active
+                            ? "var(--color-sand)"
+                            : "var(--color-canvas)",
+                          borderColor: active
+                            ? "var(--color-gold)"
+                            : "var(--color-border)",
+                          color: "var(--color-slate)",
+                        }}
+                      >
+                        {opt}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -293,12 +361,12 @@ export function ReservationModal({
                   className="text-[13px] font-medium"
                   style={{ color: "var(--color-ink)" }}
                 >
-                  Seating or dietary preferences (optional)
+                  Dietary or celebration notes (optional)
                 </label>
                 <textarea
                   id="modal-notes"
                   rows={2}
-                  placeholder="Waterfront terrace table, anniversary, allergies..."
+                  placeholder="Anniversary, allergies, high chair..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   className="p-3 text-[14px] rounded-[var(--radius-sm)] border resize-none"
@@ -311,7 +379,7 @@ export function ReservationModal({
 
               <button
                 type="submit"
-                className="mt-2 h-12 text-[14px] font-medium rounded-[var(--radius-sm)] transition-surface cursor-pointer"
+                className="mt-1 h-12 text-[14px] font-medium rounded-[var(--radius-sm)] transition-surface cursor-pointer"
                 style={{
                   backgroundColor: "var(--color-teal)",
                   color: "var(--color-teal-ink)",

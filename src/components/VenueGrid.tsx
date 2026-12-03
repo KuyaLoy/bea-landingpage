@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Clock, MapPin } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 import {
   CUISINE_CATEGORIES,
   CuisineCategory,
@@ -133,11 +134,11 @@ export function VenueGrid({
             </button>
           </div>
         ) : (
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[repeat(3,minmax(0,1fr))] gap-7">
-            {venues.map((venue) => (
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-[repeat(3,minmax(0,1fr))] gap-6 lg:gap-7">
+            {venues.map((venue, idx) => (
+              <Reveal key={venue.id} delayMs={(idx % 3) * 70} className="flex">
               <article
-                key={venue.id}
-                className="flex flex-col rounded-[var(--radius-md)] overflow-hidden border transition-surface"
+                className="venue-card flex flex-col w-full rounded-[var(--radius-md)] overflow-hidden border transition-surface"
                 style={{
                   backgroundColor: "var(--color-surface-card)",
                   borderColor: "var(--color-border)",
@@ -236,6 +237,7 @@ export function VenueGrid({
                   </div>
                 </div>
               </article>
+              </Reveal>
             ))}
           </div>
         )}
