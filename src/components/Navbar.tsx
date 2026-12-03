@@ -84,12 +84,12 @@ export function Navbar({ onOpenReserve }: NavbarProps) {
           </span>
         </a>
 
-        <nav className="hidden md:flex items-center gap-8" aria-label="Primary navigation">
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Primary navigation">
           {navLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-[14px] font-medium transition-surface hover:opacity-75"
+              className="text-[14px] font-medium whitespace-nowrap transition-surface hover:opacity-75"
               style={{ color: "var(--color-ink)" }}
             >
               {item.label}
@@ -97,11 +97,11 @@ export function Navbar({ onOpenReserve }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-4 shrink-0">
           <button
             type="button"
             onClick={onOpenReserve}
-            className="px-5 py-2.5 text-[14px] font-medium rounded-[var(--radius-sm)] transition-surface cursor-pointer"
+            className="px-5 py-2.5 text-[14px] font-medium whitespace-nowrap rounded-[var(--radius-sm)] transition-surface cursor-pointer"
             style={{
               backgroundColor: "var(--color-teal)",
               color: "var(--color-teal-ink)",
@@ -113,7 +113,7 @@ export function Navbar({ onOpenReserve }: NavbarProps) {
 
         <button
           type="button"
-          className="md:hidden p-2 rounded-[var(--radius-sm)] cursor-pointer"
+          className="lg:hidden p-2 rounded-[var(--radius-sm)] cursor-pointer"
           style={{ color: "var(--color-slate)" }}
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
@@ -125,7 +125,7 @@ export function Navbar({ onOpenReserve }: NavbarProps) {
 
       {mobileOpen && (
         <div
-          className="md:hidden border-t px-6 py-5 flex flex-col gap-4"
+          className="lg:hidden border-t px-6 py-5 flex flex-col gap-4"
           style={{
             backgroundColor: "var(--color-canvas)",
             borderColor: "var(--color-border)",

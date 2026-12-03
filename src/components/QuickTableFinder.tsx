@@ -114,7 +114,7 @@ export function QuickTableFinder({ onFindTable }: QuickTableFinderProps) {
 
           <button
             type="submit"
-            className="h-11 px-6 text-[14px] font-medium rounded-[var(--radius-sm)] transition-surface cursor-pointer whitespace-nowrap"
+            className="h-11 px-6 w-full lg:w-auto text-[14px] font-medium rounded-[var(--radius-sm)] transition-surface cursor-pointer whitespace-nowrap"
             style={{
               backgroundColor: "var(--color-teal)",
               color: "var(--color-teal-ink)",
